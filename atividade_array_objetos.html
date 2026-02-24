@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Cadastro de Produtos</title>
+        <meta charset="UTF-8">
+    </head>
+   
+    <body>
+        <h1>Cadastro de Pordutos (Array de Objetos)</h1>
+        <div style="display: flex; align-items: center; gap: 5px;">
+            <p>Produto:</p>
+                <input id="produto" placeholder="Ex:Mouse">
+            <p>Preço (R$):</p>
+                <input id="preco" type="number" placeholder="Ex: 99.90">
+            <p>Quantidade: </p>
+                <input id="qntd" type="number" placeholder="Ex:2">
+ 
+                <button id="adicionar">Adicionar produto</button>
+                <button id="listar">Listar produtos</button>
+                <button id="resumir">Resumo</button>
+                <button id="limpar">Limpar tudo</button>
+        </div>
+ 
+        <hr>
+        <h1>Remover por índice</h1>
+        <div style="display: flex; align-items: center; gap: 5px;">
+            <input id="indice" type="number" placeholder="Ex: 0">
+            <button id="remover">Remover</button>
+        </div>
+        <p id="mensagem"></p>
+        <table border="1" id="tabela">
+            <thead>
+                <tr>
+                    <th>Índice</th>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Quantidade</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+                <!-- As linhas vão aparecer aqui -->
+            </tbody>
+        </table>
+
+        <h1 id="resumo"></h1>
+        <p id="resumo-linhas"></p>
+        <p id="resumo-quantidade"></p>
+        <p id="resumo-valor"></p>
+
+ 
+        <script>
+            // pegando os coiso do html
+            let produto_input = document.getElementById('produto');
+            let preco_input = document.getElementById('preco');
+            let quantidade_input = document.getElementById('qntd');
+            let indice_input = document.getElementById('indice');
+            let botaoAdicionar = document.getElementById('adicionar');
+            let botaoListar = document.getElementById('listar')
+            let botaoResumo = document.getElementById('resumir');
+            let botaoLimpar = document.getElementById('limpar');
+            let botaoRemover = document.getElementById('remover');
+            let mensagem = document.getElementById("mensagem");
+            let tabela = document.getElementById("tabela");
+            let corpoTabela = document.getElementById("corpo-tabela");
+            let listaProdutos = [];
+            
+
+            tabela.style.display = "none";
+
+function atualizarTabela() {
+
+    corpoTabela.innerHTML = "";
+
+    listaProdutos.forEach(function(produto, indice) {
+
+        let subtotal = produto.preco * produto.quantidade;
+
+        let tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td>${indice}</td>
+            <td>${produto.nome}</td>
+            <td>R$ ${produto.preco}</td>
+            <td>${produto.quantidade}</td>
+            <td>R$ ${subtotal.toFixed(2)}</td>
+        `;
+
+        corpoTabela.appendChild(tr);
+    });
+}            
+
+ 
+            botaoAdicionar.addEventListener("click", function() {
+                let valor_nome = produto_input.value;
+                let valor_preco = preco_input.value;
+                let valor_quantidade = quantidade_input.value;
+
+
+                if (valor_nome !== "" && valor_preco !== "" &&   valor_quantidade !== "") {                     
+                    const produtos = {
+                        nome: valor_nome,
+                        preco: Number(valor_preco),
+                        quantidade: Number(valor_quantidade)
+
+                    };
+                    listaProdutos.push(produtos);
+                    mensagem.textContent = "Produto adicionado. Total cadastros: "+ listaProdutos.length
+
+                    
+                    
+                    produto_input.value = "";
+                    preco_input.value = "";
+                    quantidade_input.value = "";
+
+
+
+                };
+            });
+
+            botaoListar.addEventListener("click", function() {
+                tabela.style.display = "table";
+
+
+                atualizarTabela();
+            });
+
+            botaoResumo.addEventListener("click", function() {
+                let tituloResumo = document.getElementById('resumo');
+                let resumoLinhas = document.getElementById('resumo-linhas');
+                let resumoQuantidade = document.getElementById('resumo-quantidade');
+                let resumoValor = document.getElementById('resumo-valor');
+
+                let somaQuantidade = 0;
+                let somaValor = 0;
+
+                listaProdutos.forEach(function(produto) {
+                    somaQuantidade += produto.quantidade;
+                });
+
+                listaProdutos.forEach(function(produto) {
+                    somaValor += produto.preco * produto.quantidade; 
+                });
+
+                tituloResumo.innerText = "Resumo";
+                resumoLinhas.innerText = "Total de produtos (linhas): "+ listaProdutos.length;
+                resumoQuantidade.innerText = "Total de itens (somando quantidades): "+ somaQuantidade;
+                resumoValor.innerText = "Valor total do estoque: "+ somaValor; 
+                
+
+
+            });
+
+            botaoRemover.addEventListener("click", function(produto) {
+                let indice = Number(indice_input.value);
+
+                if (indice >= 0 && indice < listaProdutos.length) {
+                    listaProdutos.splice(indice, 1);
+                    mensagem.textContent = "Produto removido";
+
+                    atualizarTabela();
+                    
+                }
+
+
+
+            });
+
+
+ 
+           
+        </script>
+    </body>
+</html>
