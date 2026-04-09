@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
 
         <style>
+            /*estilização do site*/
             .cadastrar-produto {
                 font-size: 2.8rem;
                 text-align: center;
@@ -90,6 +91,7 @@
     </head>
    
     <body>
+        <!--colocando titulo e inputs-->
         <h1 class="cadastrar-produto">Cadastro de Produtos (Array de Objetos)</h1>
         <div style="display: flex; gap: 20px; margin-bottom: 40px; text-align: center;">
             <p> <b>Produto:</b> </p>
@@ -100,20 +102,23 @@
                 <input id="qntd" type="number" placeholder="Ex:2">
         </div>
 
+        <!--div para os botões-->
         <div class="botoes">
                 <button id="adicionar">Adicionar produto</button>
                 <button id="listar">Listar produtos</button>
                 <button id="resumir">Resumo</button>
                 <button id="limpar">Limpar tudo</button>
         </div>
- 
-        <hr>
+        
+        <!--div para remover por indice-->
         <h1 class="remover-indice">Remover por índice</h1>
         <div style="display: flex; align-items: center; gap: 5px;">
             <input id="indice" type="number" placeholder="Ex: 0">
             <button id="remover">Remover</button>
         </div>
+
         <p id="mensagem"></p>
+        <!--tabela com os th (aparece ao apertar no botão listar)-->
         <table border="1" id="tabela">
             <thead>
                 <tr>
@@ -129,6 +134,7 @@
             </tbody>
         </table>
 
+        <!--sessão de resumo-->
         <h1 class="resumo-sessao" id="resumo"></h1>
         <p id="resumo-linhas"></p>
         <p id="resumo-quantidade"></p>
@@ -150,7 +156,7 @@
             const tabela = document.getElementById("tabela");
             const corpoTabela = document.getElementById("corpo-tabela");
 
-
+            //array principal do codigo
             const listaProdutos = [];
 
             function LimparCampos() {
@@ -161,11 +167,13 @@
 
             }
             
-
+            // deixa a tabela escondida (só aparece quando aperta no botão listar - tabela.style.diplay = "table")
             tabela.style.display = "none";
 
+            //atualiza tabela com os produtos que estão na array listaProdutos
         function atualizarTabela() {
 
+            //limpa a tabela
             corpoTabela.innerHTML = "";
 
             listaProdutos.forEach(function(produto, indice) {
@@ -177,7 +185,7 @@
                     tr.innerHTML = `
                     <td>${indice}</td>
                     <td>${produto.nome}</td>
-                    <td>R$ ${produto.preco}</td>
+                    <td>R$ ${produto.preco.toFixed(2)}</td>
                     <td>${produto.quantidade}</td>
                     <td>R$ ${subtotal.toFixed(2)}</td>
                     `;
@@ -186,7 +194,7 @@
             });
         }            
 
- 
+            // adiciona o objeto produtos a array listaProdutos, colocando os valores colocados no input
             botaoAdicionar.addEventListener("click", function() {
                 let valor_nome = produto_input.value;
                 let valor_preco = preco_input.value;
@@ -196,32 +204,27 @@
                 if (valor_nome !== "" && valor_preco !== "" &&   valor_quantidade !== "") {                     
                     const produtos = {
                         nome: valor_nome,
-                        preco: Number(valor_preco),
-                        quantidade: Number(valor_quantidade)
+                        preco: Number(valor_preco), //converte para numero para realizar os calculos
+                        quantidade: Number(valor_quantidade) //converte para numero para realizar os calculos
 
                     };
+                    //empurra o objeto para a lista
                     listaProdutos.push(produtos);
-                    mensagem.textContent = "Produto adicionado. Total cadastros: "+ listaProdutos.length
-
-                    
-                    
-                    produto_input.value = "";
-                    preco_input.value = "";
-                    quantidade_input.value = "";
-
+                    mensagem.textContent = "Produto adicionado. Total cadastros: "+ listaProdutos.length //coloca a quantidade de produtos na array
 
 
                 };
             });
 
             botaoListar.addEventListener("click", function() {
+                // se a quantidade de produtos na array for 0, ele mostra no campo mensagem que nenhum produto foi cadastrado
                 if (listaProdutos.length === 0) {
                     mensagem.innerText = "Nenhum produto cadastrado ainda";
                 }
+                // se não, a tabela que estava oculta aparece no site
                 else {
                     tabela.style.display = "table";
                 }
-
 
                 atualizarTabela();
             });
